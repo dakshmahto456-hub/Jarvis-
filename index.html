@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THE TRADING TIME</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#000;color:#fff;font-family:Arial;overflow:hidden}
+.top{background:#000;padding:10px;text-align:center;border-bottom:2px solid #00ff88;position:fixed;top:0;left:0;right:0;z-index:10}
+.top h1{color:#00ff88;margin:0;font-size:22px}.top p{font-size:11px;color:#aaa;margin:2px}
+.wrap{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:100vh;padding-top:70px}
+.page{min-width:100vw;scroll-snap-align:center;padding:12px;overflow-y:auto;padding-bottom:60px}
+.box{background:#111;border:1px solid #333;border-radius:14px;padding:14px;margin:10px 0}
+h2{color:#ffd700;margin:0 0 10px}
+input{width:100%;padding:12px;border-radius:10px;border:none;background:#222;color:#fff;margin:8px 0}
+button{width:100%;padding:13px;background:#00ff88;border:none;border-radius:10px;font-weight:bold;font-size:15px;margin-top:8px}
+.mrow{display:flex;justify-content:space-between;align-items:center;background:#1a1a1a;padding:14px;border-radius:12px;margin:8px 0;border:1px solid #333}
+.open{color:#00ff88;font-weight:bold;text-shadow:0 0 10px #00ff88,0 0 20px #00ff88}
+.glow{text-align:center;color:#00ff88;font-weight:bold;font-size:20px;text-shadow:0 0 12px #00ff88;padding:15px}
+.plan{background:#1a1a1a;border:2px solid #333;padding:14px;border-radius:12px;margin:8px 0}
+.plan.sel{border-color:#00ff88;background:#0a2a1a}
+.small{font-size:12px;color:#aaa}
+.nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#111;border-top:1px solid #333;z-index:10}
+.nav div{flex:1;text-align:center;padding:12px 2px;font-size:11px;color:#aaa}.nav .act{color:#00ff88;font-weight:bold}
+video{width:100%;border-radius:10px;margin-top:8px}
+.hidden{display:none}
+</style></head>
+<body>
+<div class="top"><h1>THE TRADING TIME</h1><p>Hosts: Mr Gaurav & Mr Daksh - Swipe Left-Right</p></div>
+
+<div class="wrap" id="wrap">
+<!-- PAGE 1 HOME -->
+<div class="page">
+<div class="box"><h2>LIVE STREAM</h2><p style="background:red;display:inline;padding:4px 8px;border-radius:5px">No Live Now</p><p>Abhi koi Live nahi hai.</p>
+<!-- SIRF OWNER / CEO KO DIKHEGA -->
+<div id="liveUploadBox" class="hidden">
+<input type="file" id="liveFile" accept="video/*">
+<button style="background:#00c853" onclick="uploadLive()">UPLOAD LIVE VIDEO ON HOME PAGE</button>
+</div>
+<p class="small" id="liveNote">Live Video Upload sirf Owner / CEO kar sakte hai.</p>
+</div>
+<div class="box"><h2>ALL LIVE STREAM VIDEOS</h2><div id="liveList"><p class="small">Abhi koi Live Video upload nahi hua.</p></div></div>
+<div class="box"><h2>MARKET TIMERS</h2><p>NSE: <span id="nse" style="color:#ffd700;font-weight:bold">Loading...</span></p><p>US Market: 7:00 PM IST</p></div>
+<div class="box"><button onclick="go(1)">MARKET DEKHO -></button></div>
+</div>
+
+<!-- PAGE 2 MARKET -->
+<div class="page"><h2>MARKET - Live Prices</h2>
+<div class="mrow"><div><b>NIFTY</b><br><span class="small">NSE India</span></div><div><span class="open">OPEN</span></div></div>
+<div class="mrow"><div><b>EUR / USD</b><br><span class="small">Forex</span></div><div><span class="open">OPEN</span></div></div>
+<div class="mrow"><div><b>BTC / USD</b><br><span class="small">Crypto</span></div><div><span class="open">OPEN</span></div></div>
+<div class="mrow"><div><b>RELIANCE</b><br><span class="small">BSE / NSE</span></div><div><span class="open">OPEN</span></div></div>
+<div class="mrow"><div><b>USD / INR</b><br><span class="small">Currency</span></div><div><span class="open">OPEN</span></div></div>
+</div>
+
+<!-- PAGE 3 NEWS -->
+<div class="page"><h2>MARKET NEWS</h2>
+<div class="box"><div class="glow">NO LIVE NEWS</div><p style="text-align:center">Abhi koi Live News nahi hai.</p></div>
+<div class="box"><h2>ALL NEWS VIDEOS</h2><div id="newsList"><p class="small">Abhi koi News Video nahi hai.</p></div>
+<!-- SIRF OWNER / CEO KO DIKHEGA - ALAG BUTTON -->
+<div id="newsUploadBox" class="hidden">
+<input type="file" id="newsFile" accept="video/*">
+<button style="background:#ff9800" onclick="uploadNews()">UPLOAD NEWS VIDEO</button>
+</div>
+</div>
+<div class="box"><p>Only Real News - No Fake News</p></div>
+</div>
+
+<!-- PAGE 4 JARVIS -->
+<div class="page"><h2>JARVIS AI</h2>
+<div class="box" style="border:2px solid #00ff88;min-height:350px">
+<p>Hi, Main Jarvis Hu. Trading ke baare me kuch bhi pucho.</p>
+<input id="q" placeholder="Ex: Nifty aaj kya karega?">
+<button onclick="askJarvis()">ASK JARVIS</button>
+<p id="ans" style="margin-top:12px;color:#ffff99;white-space:pre-wrap">Jarvis yaha jawab dega...</p>
+</div></div>
+
+<!-- PAGE 5 PROFILE -->
+<div class="page"><h2>MY PROFILE</h2>
+<div class="box"><p><b>Owner:</b> Mr Daksh</p><p><b>CEO:</b> Mr Gaurav</p><p><b>Hosts:</b> Mr Daksh & Mr Gaurav</p><p><b>Profile:</b> <span id="pname">Mr Daksh</span></p><p><b>Role:</b> <span id="role">Checking...</span></p></div>
+<h2>SUBSCRIPTION PLANS</h2>
+<div class="plan" id="p1" onclick="selectPlan('Monthly - Rs 299','p1')"><b>Monthly</b><br>Rs 299 / Month</div>
+<div class="plan" id="p2" onclick="selectPlan('Half Yearly - Rs 1704 (5% OFF)','p2')"><b>Half Yearly</b><br>Rs 1704 (5% OFF) - You Save Rs 90</div>
+<div class="plan" id="p3" onclick="selectPlan('Yearly - Rs 3229 (10% OFF)','p3')"><b>Yearly</b><br>Rs 3229 (10% OFF) - You Save Rs 359</div>
+<div class="box"><b>Chosen Plan:</b><br><span id="chosen" style="color:#00ff88;font-weight:bold">Koi Plan Nahi Chuna</span><br><button onclick="buy()">SUBSCRIBE NOW</button></div>
+</div>
+</div>
+
+<div class="nav"><div class="act" id="n0">HOME</div><div id="n1">MARKET</div><div id="n2">NEWS</div><div id="n3">JARVIS</div><div id="n4">PROFILE</div></div>
+
+<script>
+const GROQ_KEY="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"
+// Yaha apna naam badlo - Normal user ke liye "User" likh do, Owner/CEO ke liye naam waisa hi rakho
+let myName="Mr Daksh";
+document.getElementById('pname').innerText=myName;
+// SIRF OWNER / CEO KO UPLOAD BUTTON DIKHEGA
+let isBoss=(myName=="Mr Daksh"||myName=="Mr Gaurav");
+if(isBoss){
+document.getElementById('liveUploadBox').classList.remove('hidden');
+document.getElementById('newsUploadBox').classList.remove('hidden');
+document.getElementById('liveNote').innerText='Aap Owner / CEO hai - Aap Upload kar sakte hai.';
+document.getElementById('role').innerText='Premium Active';
+document.getElementById('chosen').innerText='Premium Active';
+}else{
+document.getElementById('role').innerText='Free User';
+}
+function go(i){document.getElementById('wrap').scrollTo({left:i*window.innerWidth,behavior:'smooth'});}
+function uploadLive(){
+let f=document.getElementById('liveFile').files[0];if(!f){alert('Pehle Video chuno');return;}
+let url=URL.createObjectURL(f);
+document.getElementById('liveList').innerHTML='<video controls src="'+url+'"></video><p>New Live Video Uploaded</p>'+document.getElementById('liveList').innerHTML;
+alert('Live Video Home Page pe aa gaya!');
+}
+function uploadNews(){
+let f=document.getElementById('newsFile').files[0];if(!f){alert('Pehle News Video chuno');return;}
+let url=URL.createObjectURL(f);
+document.getElementById('newsList').innerHTML='<video controls src="'+url+'"></video><p>New News Video</p>'+document.getElementById('newsList').innerHTML;
+alert('News Video News Page pe aa gaya!');
+}
+function askJarvis(){
+let q=document.getElementById('q').value;if(!q){alert('Pehle sawal likho');return;}
+document.getElementById('ans').innerText='Jarvis soch raha hai...';
+fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+GROQ_KEY},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages:[{role:'user',content:q}]})}).then(r=>r.json()).then(d=>{document.getElementById('ans').innerText=d.choices[0].message.content}).catch(e=>{document.getElementById('ans').innerText='Key galat hai. Nayi Key daalo.'});
+}
+let chosenPlan="Koi Plan Nahi Chuna";
+function selectPlan(t,id){chosenPlan=t;document.getElementById('chosen').innerText=t;['p1','p2','p3'].forEach(x=>document.getElementById(x).classList.remove('sel'));document.getElementById(id).classList.add('sel');}
+function buy(){alert('Plan: '+chosenPlan);}
+setInterval(()=>{document.getElementById('nse').innerText=new Date().toLocaleTimeString('en-IN');},1000);
+document.getElementById('wrap').addEventListener('scroll',()=>{let i=Math.round(document.getElementById('wrap').scrollLeft/window.innerWidth);for(let k=0;k<5;k++){document.getElementById('n'+k).classList.toggle('act',k==i)}});
+</script></body></html>
